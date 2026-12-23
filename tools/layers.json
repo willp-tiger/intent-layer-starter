@@ -1,0 +1,6 @@
+{
+  "source_root": "src",
+  "package": "",
+  "layers": ["types", "config", "repo", "service", "runtime", "ui"],
+  "extensions": [".py", ".ts", ".tsx", ".js", ".jsx"]
+}

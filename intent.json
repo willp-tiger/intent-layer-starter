@@ -1,0 +1,10 @@
+{
+  "tiers": {
+    "low": ["any"],
+    "standard": ["requirements", "tests"],
+    "high": ["requirements", "tests", "security"]
+  },
+  "distinct_approvers": true,
+  "decision_expiry_days": 14,
+  "unfixed_failure_days": 7
+}

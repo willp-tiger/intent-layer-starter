@@ -1,0 +1,5 @@
+# One row per failure: a failed test or lint check, a review finding, a rejected decision,
+# a hidden-test failure, or an incident. "fix" names the file that now prevents it.
+# "recurrence_of" names an earlier row when the same cause came back.
+# source: test | lint | review | decision | holdout | incident
+id,date,spec,source,cause,fix,recurrence_of

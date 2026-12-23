@@ -1,0 +1,27 @@
+{
+  "approvals": [
+    {
+      "at": "2026-12-23T21:45:59Z",
+      "by": "Priya (product)",
+      "role": "requirements"
+    },
+    {
+      "at": "2026-12-23T21:45:59Z",
+      "by": "Lee (security)",
+      "role": "security"
+    },
+    {
+      "at": "2026-12-23T21:45:59Z",
+      "by": "Sam (engineering)",
+      "role": "tests"
+    }
+  ],
+  "approved_at": "2026-12-23T21:45:59Z",
+  "oracles": {
+    "python/tests/test_webhook.py": "18461f1183d7e6dc997fdf1a3f83190b90d7e8dccccaacd5127866fba684b34f",
+    "typescript/tests/webhook.test.ts": "352bfcfab9cae628d6a0803cba5890ab17c3337bb92d85860b9affb79293c222"
+  },
+  "requirements_sha256": "c34297997fc001d03f9f964fedb2b972cf702ce2b1d288c392c7f42d73bed726",
+  "risk": "high",
+  "spec": "PAY-012"
+}

@@ -1,0 +1,16 @@
+# Replace the handles with your own. With branch protection set to "Require review from
+# Code Owners", an agent can propose a change to these files but cannot merge it.
+# On an FDE engagement, the customer's approvers go on the spec lines.
+
+/specs/**/spec.md          @your-org/spec-owners
+/specs/**/oracles.lock     @your-org/spec-owners
+/specs/**/decisions.md     @your-org/spec-owners
+/outcomes/                 @your-org/product
+
+# The rules and the checks that enforce them.
+/intent.json               @your-org/platform
+/tools/                    @your-org/platform
+/.github/                  @your-org/platform
+/AGENTS.md                 @your-org/platform
+/docs/architecture.md      @your-org/platform
+/docs/working-agreement.md @your-org/product @your-org/platform

@@ -1,0 +1,62 @@
+name: intent
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Specs, outcomes, decision ledgers, failure log, and the approval locks.
+      - name: Spec checks
+        run: python tools/intent.py check
+      - name: Layer check
+        run: python tools/layers.py
+      - name: Report by requirement
+        if: always()
+        run: |
+          python tools/intent.py trace >> "$GITHUB_STEP_SUMMARY"
+          python tools/intent.py decisions >> "$GITHUB_STEP_SUMMARY"
+          python tools/intent.py failures >> "$GITHUB_STEP_SUMMARY"
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: set up your language, run the generators, and run every test.
+      # Keep this job under a few minutes; slow feedback limits everything else.
+      - run: echo "Add your test commands here"
+
+  holdout:
+    # Tests the agent never sees. See docs/holdout-tests.md.
+    if: ${{ vars.HOLDOUT_REPO != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.HOLDOUT_REPO }}
+          token: ${{ secrets.HOLDOUT_TOKEN }}
+          path: .holdout
+      # TODO: copy .holdout tests next to the code and run them.
+      - run: echo "Add your hidden-test commands here"
+
+  example:
+    # The worked example. Delete this job when you delete examples/.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/intent.py --root examples/payments check
+      - run: pip install pytest hypothesis
+      - run: pytest tools
+      - working-directory: examples/payments/python
+        run: pytest

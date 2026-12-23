@@ -1,0 +1,8 @@
+# One row per failure: a failed test or lint check, a review finding, a rejected decision,
+# a hidden-test failure, or an incident. "fix" is the file that now prevents it.
+id,date,spec,source,cause,fix,recurrence_of
+F1,2026-12-10,PAY-012,test,float money,AGENTS.md line: money is integer cents,
+F2,2026-12-12,PAY-012,review,agent edited a locked test,AGENTS.md rule 1 + intent guard,
+F3,2026-12-15,PAY-012,decision,logged provider payload,specs/PAY-012-webhook-idempotency/spec.md Non-functional,
+F4,2026-12-19,PAY-012,test,float money,,F1
+# F4 recurred because F1's fix was an instruction. The next fix should be a check the build runs.
