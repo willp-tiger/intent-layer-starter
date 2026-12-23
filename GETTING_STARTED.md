@@ -85,7 +85,8 @@ the spec check, and the tests on it.
 - [ ] **Write the hidden tests.** Before the first agent run, the engineer writes extra
       tests the agent never sees (`docs/holdout-tests.md`).
 - [ ] **Approve.** Each approver runs `python tools/intent.py approve <ID> --role <role>`.
-      The lock is written once every role for the tier has approved.
+      The lock is written once every role for the tier has approved. The product manager's
+      guide to this step is [docs/for-approvers.md](docs/for-approvers.md).
 
 **Gate:** the spec is approved and locked, and its tests fail because the code does not exist yet.
 
@@ -138,6 +139,5 @@ and its ledger has no open standard-risk or high-risk rows.
 
 ## Later
 
-The white paper describes 3 parts of the build that this kit does not include: the build
-record, the same-behavior check across runs, and rebuild by requirement. Add them only
-after phases 0–5 hold.
+Three parts of the full build are not in this kit: the build record, the same-behavior
+check across runs, and rebuild by requirement. Add them only after phases 0–5 hold.

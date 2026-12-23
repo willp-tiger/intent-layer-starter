@@ -1,10 +1,14 @@
 # Working agreement
 
 The operating model's limits, in one place. The numbers are starting values; change them
-at the weekly failure review when the evidence says so. On an FDE engagement, copy the
-capacity policy into the statement of work.
+at the weekly failure review when the evidence says so. On a forward deployed engineer
+(FDE) engagement, copy the capacity policy into the statement of work.
 
 ## Capacity policy
+
+*Example wording. Agree the real policy with the product manager and stakeholders, then
+replace the text below. On an FDE engagement, copy the agreed version into the statement
+of work.*
 
 For the next 2 quarters, planned scope stays at its current level. Time saved by agents
 goes first to fixing the system and to discovery, then to quality, and to added scope last.
