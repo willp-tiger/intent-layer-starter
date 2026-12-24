@@ -1,22 +1,22 @@
 {
   "approvals": [
     {
-      "at": "2026-12-23T21:45:59Z",
+      "at": "2026-12-23T22:31:03Z",
       "by": "Priya (product)",
       "role": "requirements"
     },
     {
-      "at": "2026-12-23T21:45:59Z",
+      "at": "2026-12-23T22:40:09Z",
       "by": "Lee (security)",
       "role": "security"
     },
     {
-      "at": "2026-12-23T21:45:59Z",
+      "at": "2026-12-23T22:33:21Z",
       "by": "Sam (engineering)",
       "role": "tests"
     }
   ],
-  "approved_at": "2026-12-23T21:45:59Z",
+  "approved_at": "2026-12-23T22:40:09Z",
   "oracles": {
     "python/tests/test_webhook.py": "18461f1183d7e6dc997fdf1a3f83190b90d7e8dccccaacd5127866fba684b34f",
     "typescript/tests/webhook.test.ts": "352bfcfab9cae628d6a0803cba5890ab17c3337bb92d85860b9affb79293c222"

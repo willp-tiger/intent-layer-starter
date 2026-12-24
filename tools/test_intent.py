@@ -223,6 +223,40 @@ def test_duplicate_spec_id_fails(repo):
     assert any("also used by" in m for m in errors(repo))
 
 
+# ---------------------------------------------------------------- template placeholders
+
+def test_placeholder_in_draft_is_only_a_warning(repo):
+    path = write_spec(repo)
+    path.write_text(path.read_text().replace("THE SYSTEM SHALL respond.", "THE SYSTEM SHALL <response>."))
+    findings = intent.lint_spec(intent.load_specs(repo)[0], repo)
+    assert not any(f.level == "error" and "placeholder" in f.message for f in findings)
+    assert any(f.level == "warning" and "placeholder" in f.message for f in findings)
+    assert run(repo, "lint") == 0
+    assert run(repo, "lint", "--strict") == 1
+
+
+def test_placeholder_in_approved_spec_is_an_error(repo):
+    path = write_spec(repo, status="approved")
+    path.write_text(path.read_text().replace("THE SYSTEM SHALL respond.", "THE SYSTEM SHALL <response>."))
+    assert any("placeholder" in m and "<response>" in m for m in errors(repo))
+
+
+def test_placeholder_blocks_approval(repo):
+    path = write_spec(repo)
+    path.write_text(path.read_text().replace("WHEN a thing happens", "WHEN <trigger>"))
+    assert run(repo, "approve", "DEMO-001", "--role", "requirements", "--by", "Ada") == 1
+    assert not (repo / SPEC_DIR / "oracles.lock").exists()
+    assert not (repo / SPEC_DIR / "approvals.json").exists()
+
+
+def test_placeholder_in_outcome_is_an_error(repo):
+    assert run(repo, "outcome", "OUT-1", "Fewer missed deliveries") == 0
+    path = next((repo / "outcomes").glob("OUT-1-*.md"))
+    path.write_text(path.read_text() + "\nWhy this exists, at length.\n")
+    found = intent.lint_outcomes(repo)
+    assert any("placeholder" in f.message and "Why this exists" in f.message for f in found)
+
+
 # ---------------------------------------------------------------- risk tiers
 
 def test_standard_tier_needs_both_roles_before_the_lock(repo):

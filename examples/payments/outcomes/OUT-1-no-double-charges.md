@@ -21,4 +21,4 @@ Run `python tools/intent.py status` to see them with their coverage and open dec
 
 ## Reviews
 
-- 2026-12-19: measure at 2.3 after PAY-012 shipped to 10% of traffic; decision: continue
+- 2027-01-05: measure at 2.3 after PAY-012 shipped to 10% of traffic; decision: continue
