@@ -257,7 +257,46 @@ def test_placeholder_in_outcome_is_an_error(repo):
     assert any("placeholder" in f.message and "Why this exists" in f.message for f in found)
 
 
-# ---------------------------------------------------------------- risk tiers
+# ---------------------------------------------------------------- proof oracles
+
+def use_proof_oracle(repo, tag=True):
+    """Point both requirements at a contract file verified by a proof oracle."""
+    (repo / "contracts").mkdir(exist_ok=True)
+    body = "// a verified contract\nfn demo() {}\n"
+    if tag:
+        body = "// REQ: DEMO-001.1\n// REQ: DEMO-001.2\n" + body
+    (repo / "contracts" / "demo.rs").write_text(body)
+    text = SPEC.format(status="draft", risk="medium")
+    text = text.replace("| DEMO-001.1 | tests/test_demo.py | example |",
+                        "| DEMO-001.1 | contracts/demo.rs | proof |")
+    text = text.replace("| DEMO-001.2 | tests/test_demo.py | example |",
+                        "| DEMO-001.2 | contracts/demo.rs | proof |")
+    return write_spec(repo, text=text)
+
+
+def test_proof_oracle_is_accepted_and_locked(repo):
+    use_proof_oracle(repo)
+    assert run(repo, "lint") == 0
+    assert approve_all(repo) == 0
+    lock = json.loads((repo / SPEC_DIR / "oracles.lock").read_text())
+    assert "contracts/demo.rs" in lock["oracles"]
+    assert run(repo, "check") == 0
+
+
+def test_guard_catches_weakened_proof_oracle(repo):
+    use_proof_oracle(repo)
+    approve_all(repo)
+    path = repo / "contracts" / "demo.rs"
+    path.write_text(path.read_text().replace("a verified contract", "a weaker contract"))
+    assert any("was modified" in m for m in errors(repo))
+    assert run(repo, "guard") == 1
+
+
+def test_proof_oracle_needs_req_tag_in_its_file(repo):
+    use_proof_oracle(repo, tag=False)
+    spec = intent.load_specs(repo)[0]
+    findings = intent.lint_spec(spec, repo, as_status="approved")
+    assert any("has no 'REQ:" in f.message and f.level == "error" for f in findings)
 
 def test_standard_tier_needs_both_roles_before_the_lock(repo):
     assert run(repo, "approve", "DEMO-001", "--role", "requirements", "--by", "Ada") == 0

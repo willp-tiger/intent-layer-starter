@@ -51,7 +51,9 @@ DEFAULT_CONFIG = {
     # Failure-log rows with no fix after this many days are reported.
     "unfixed_failure_days": 7,
 }
-KINDS = ("example", "property", "e2e", "manual")
+# "proof" is a contract or specification file verified by a prover (e.g. Rattle).
+# Like a test oracle it is hashed and locked, and it must carry the REQ tag.
+KINDS = ("example", "property", "e2e", "manual", "proof")
 # Text copied straight from the spec or outcome template and never filled in.
 PLACEHOLDERS = (
     "<trigger>", "<response>", "<precondition>",

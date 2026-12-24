@@ -32,6 +32,15 @@ jobs:
       # TODO: set up your language, run the generators, and run every test.
       # Keep this job under a few minutes; slow feedback limits everything else.
       - run: echo "Add your test commands here"
+      # If you use a verified language, run its prover here and fail the build
+      # when verification is turned off, so a green build always means "proved".
+      # Anthropic's Rattle skips proofs when you pass --unproved, so reject it:
+      # - name: Fail if verification is disabled
+      #   run: |
+      #     if git grep -n -- '--unproved'; then
+      #       echo "Verification is off (--unproved). Remove it before merge." >&2
+      #       exit 1
+      #     fi
 
   holdout:
     # Tests the agent never sees. See docs/holdout-tests.md.
