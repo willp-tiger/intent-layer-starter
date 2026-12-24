@@ -7,6 +7,8 @@ an agent.
 
 | File | What it holds | Owner |
 | --- | --- | --- |
+| `glossary.md` | Plain-language definitions of every term used in these docs | Everyone |
+| `for-approvers.md` | How a product manager reads a spec and records approval | Product |
 | `architecture.md` | Layers, what each may import, and where generated code lives | Engineering |
 | `working-agreement.md` | Capacity policy, work-in-progress limits, review limits, measures | Product and engineering |
 | `holdout-tests.md` | Where the tests agents cannot see live, and how CI runs them | Engineering |
