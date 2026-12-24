@@ -63,6 +63,11 @@ the author. An agent's approval never counts: `intent approve` refuses to run in
 - [ ] **Make feedback fast.** One command runs every test in under a minute. The app starts
       on any branch with one command, so an agent can check its own work.
 - [ ] **Add your test job** to `.github/workflows/intent.yml` where it says `TODO`.
+- [ ] **If you use a verified language** (for example Anthropic's Rattle), run its prover
+      in that same job and fail the build when verification is turned off, so a green build
+      always means the proofs ran. The commented step in `.github/workflows/intent.yml`
+      rejects Rattle's `--unproved` flag. Record proofs as `proof` oracles in the spec's
+      Verification table; they are hashed and locked like tests.
 - [ ] **Turn on branch protection** for `main`: require the `intent` workflow to pass and
       require review from code owners. This is what makes approval a human act.
 

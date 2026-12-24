@@ -45,8 +45,10 @@ Security, limits, performance budgets, privacy, logging. Required when risk is h
 
 ## Verification
 
-Every requirement needs at least one row. The test file must contain the tag
-`REQ: <requirement id>`. Kinds: example, property, e2e, manual.
+Every requirement needs at least one row. The oracle file must contain the tag
+`REQ: <requirement id>`. Kinds: example, property, e2e, manual, proof. A `proof` oracle
+points to a contract or specification file checked by a prover; it is hashed and locked
+like a test, and its tag lives in the contract file.
 
 | Requirement | Oracle | Kind |
 | --- | --- | --- |

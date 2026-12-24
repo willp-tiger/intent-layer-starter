@@ -33,6 +33,8 @@ You own the implementation. These rules apply to every coding agent.
 - Never edit `oracles.lock` or `approvals.json`.
 - Never edit, skip, weaken, or delete a test listed in an approved spec. If one looks wrong,
   stop and say which requirement it contradicts.
+- Never weaken, remove, or relax a contract or precondition in a proof oracle to make
+  verification pass. Stop and name the requirement it belongs to instead.
 - Never change the Requirements or Contracts of an approved spec, or its risk tier.
 - Never change a decision's status. Owners do that.
 - Never edit `tools/layers.json` or `intent.json` to make a check pass. Fix the code instead.

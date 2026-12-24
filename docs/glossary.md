@@ -53,6 +53,15 @@ that decides whether an output is right. In this template every requirement need
 one oracle, and the test file carries a `REQ: <requirement id>` tag so the tooling can match
 the test to the requirement.
 
+## Proof oracle
+
+An oracle whose `Kind` is `proof`: instead of a test, it points to a contract or
+specification file that a prover checks — for example a verified language such as
+Anthropic's Rattle. The template does not adopt any verified language; it just lets you
+record a proof as a first-class oracle. A proof oracle is hashed and locked exactly like a
+test file, and its `REQ: <requirement id>` tag lives in the contract file. An agent must
+never weaken a contract or precondition to make a proof pass (see `AGENTS.md`).
+
 ## Lock
 
 The record that a spec and its oracles were approved, stored in
