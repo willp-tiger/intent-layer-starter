@@ -60,3 +60,12 @@ jobs:
       - run: pytest tools
       - working-directory: examples/payments/python
         run: pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: examples/payments/typescript
+        run: npm install
+      - working-directory: examples/payments/typescript
+        run: npm run typecheck
+      - working-directory: examples/payments/typescript
+        run: npm test

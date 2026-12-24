@@ -52,6 +52,11 @@ DEFAULT_CONFIG = {
     "unfixed_failure_days": 7,
 }
 KINDS = ("example", "property", "e2e", "manual")
+# Text copied straight from the spec or outcome template and never filled in.
+PLACEHOLDERS = (
+    "<trigger>", "<response>", "<precondition>",
+    "Delete this sentence.", "Why this exists",
+)
 REQUIRED_SECTIONS = ("Intent", "Non-goals", "Requirements", "Verification")
 REQUIRED_META = ("id", "title", "status", "owner", "risk")
 LOCK_NAME = "oracles.lock"
@@ -253,6 +258,11 @@ def tags_in(path: Path) -> set:
 
 # ---------------------------------------------------------------- lint
 
+def placeholder_hits(text: str) -> list:
+    """Template placeholders left unfilled in a spec or outcome."""
+    return [p for p in PLACEHOLDERS if p in text]
+
+
 def lint_spec(spec: Spec, root: Path, as_status: str | None = None) -> list:
     out = []
     where = str(spec.path.relative_to(root))
@@ -280,6 +290,10 @@ def lint_spec(spec: Spec, root: Path, as_status: str | None = None) -> list:
         err(f"outcome '{outcome}' has no file in outcomes/; run: intent outcome {outcome} \"<title>\"")
     if status == "retired":
         return out
+
+    placeholder = err if status in ("approved", "shipped") else warn
+    for marker in placeholder_hits(spec.path.read_text(encoding="utf-8", errors="replace")):
+        placeholder(f"still has the template placeholder '{marker}'; replace it with real content")
 
     for name in REQUIRED_SECTIONS:
         if name not in spec.sections:
@@ -397,6 +411,9 @@ def lint_outcomes(root: Path) -> list:
                 out.append(Finding("error", where, f"front matter is missing '{key}'"))
         if meta.get("id") and not SPEC_ID.match(meta["id"]):
             out.append(Finding("error", where, f"id '{meta['id']}' must look like OUT-1"))
+        for marker in placeholder_hits(path.read_text(encoding="utf-8", errors="replace")):
+            out.append(Finding("error", where,
+                               f"still has the template placeholder '{marker}'; replace it with real content"))
     return out
 
 

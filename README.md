@@ -95,15 +95,17 @@ depends on the agent. The tools need Python 3.9 or later and nothing else.
 
 | Command | What it does |
 | --- | --- |
-| `intent.py outcome OUT-1 "Goal"` | Creates an outcome file |
-| `intent.py new PAY-013 "Title"` | Creates a spec from the template |
-| `intent.py approve PAY-013 --role tests` | Records 1 person's approval; writes the lock when every role for the tier has approved |
-| `intent.py check` | What CI runs: specs, locks, risk tiers, decision ledgers, outcomes, failure log |
-| `intent.py trace` | Requirement-to-test coverage |
-| `intent.py decisions` | Open decisions, oldest first |
-| `intent.py failures` | Failure causes, fixes, and the repeat-failure rate |
-| `intent.py status` | Each outcome's specs with coverage and open decisions |
-| `layers.py` | Fails any import that goes up an architecture layer |
+| `python3 tools/intent.py outcome OUT-1 "Goal"` | Creates an outcome file |
+| `python3 tools/intent.py new PAY-013 "Title"` | Creates a spec from the template |
+| `python3 tools/intent.py approve PAY-013 --role tests` | Records 1 person's approval; writes the lock when every role for the tier has approved |
+| `python3 tools/intent.py lint` | Checks specs, outcomes, decision ledgers, and the failure log (no lock checks) |
+| `python3 tools/intent.py guard` | Fails when an approved spec's requirements, oracles, or risk tier changed since its lock |
+| `python3 tools/intent.py check` | What CI runs: lint, guard, and the orphan-tag scan |
+| `python3 tools/intent.py trace` | Requirement-to-test coverage |
+| `python3 tools/intent.py decisions` | Open decisions, oldest first |
+| `python3 tools/intent.py failures` | Failure causes, fixes, and the repeat-failure rate |
+| `python3 tools/intent.py status` | Each outcome's specs with coverage and open decisions |
+| `python3 tools/layers.py` | Fails any import that goes up an architecture layer |
 
 ## Try it in 5 minutes
 

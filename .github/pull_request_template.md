@@ -1,12 +1,12 @@
 ## Spec
 
-Spec id: <!-- e.g. RESCHED-1, or "none: no behavior change" -->
+Spec id: <!-- e.g. PAY-012, or "none: no behavior change" -->
 
 ## Results by requirement
 
 | Requirement | Result | Evidence |
 | --- | --- | --- |
-| <!-- RESCHED-1.1 --> | <!-- pass / fail --> | <!-- test name, screenshot, or trace --> |
+| <!-- PAY-012.1 --> | <!-- pass / fail --> | <!-- test name, screenshot, or trace --> |
 
 ## Decisions added to the ledger
 
